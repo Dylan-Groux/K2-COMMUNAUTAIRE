@@ -26,7 +26,10 @@ export const CHAPTERS: Chapter[] = [
     number: 2,
     slug: "chapitre-2",
     title: "Quatorze jours",
-    summary: "Jour 02 / 14. Le compte à rebours est lancé.",
+    summary:
+      "Une photo datée de dans quatorze jours, un carnet qui écrit tout seul, et six inconnus qui deviennent amis. Puis le Jour 14 n'a plus de fin.",
+    pdf: "/lore/chapitre-02-quatorze-jours.pdf",
+    pages: 77,
   },
 ]
 

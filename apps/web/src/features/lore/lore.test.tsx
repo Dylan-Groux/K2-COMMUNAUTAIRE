@@ -34,12 +34,13 @@ describe("pages du lore", () => {
     )
   })
 
-  it("liste les chapitres, avec un lien vers le chapitre 1", async () => {
+  it("liste les chapitres, avec un lien vers chacun", async () => {
     renderRoute("/lore")
     const link = await screen.findByRole("link", { name: /Le Commencement/ })
     expect(link).toHaveAttribute("href", "/lore/chapitre-1")
-    expect(screen.getByText("Quatorze jours")).toBeInTheDocument()
-    expect(screen.getByText("Prochainement")).toBeInTheDocument()
+    expect(
+      screen.getByRole("link", { name: /Quatorze jours/ }),
+    ).toHaveAttribute("href", "/lore/chapitre-2")
   })
 
   it("ouvre le lecteur du chapitre 1 avec ses 67 pages et le lien vers le PDF", async () => {
@@ -55,10 +56,27 @@ describe("pages du lore", () => {
     expect(screen.getByText("Page 67")).toBeInTheDocument()
   })
 
-  it("indique qu'un chapitre à venir n'est pas encore sorti", async () => {
+  it("ouvre le lecteur du chapitre 2 avec ses 77 pages", async () => {
     renderRoute("/lore/chapitre-2")
     expect(
-      await screen.findByText("Ce chapitre n'est pas encore sorti."),
+      await screen.findByRole("heading", { name: "Quatorze jours" }),
     ).toBeInTheDocument()
+    expect(screen.getByText("77 pages")).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Ouvrir le PDF" })).toHaveAttribute(
+      "href",
+      "/lore/chapitre-02-quatorze-jours.pdf",
+    )
+  })
+
+  it("indique qu'un chapitre à venir n'est pas encore sorti", async () => {
+    CHAPTERS.push({ number: 99, slug: "test-a-venir", title: "À venir", summary: "" })
+    try {
+      renderRoute("/lore/test-a-venir")
+      expect(
+        await screen.findByText("Ce chapitre n'est pas encore sorti."),
+      ).toBeInTheDocument()
+    } finally {
+      CHAPTERS.pop()
+    }
   })
 })
