@@ -2,6 +2,9 @@
 
 RewriteEngine On
 
+# Apache ne connaît pas .mjs : sans ce type, le worker pdf.js est refusé par le navigateur (PDF du lore vide).
+AddType text/javascript .mjs
+
 # bot/ est écrit par le bot QSL (EXPORT_DIR) : jamais redirigé vers le site.
 # Tant que le bot n'y écrit rien, /bot/widget.json répond 404 et l'accueil reste sur les données d'exemple.
 RewriteRule ^bot/ - [L]
