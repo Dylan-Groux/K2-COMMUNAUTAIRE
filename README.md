@@ -1,7 +1,27 @@
-# K2 Communautaire
+# K2 Communautaire — site de la communauté Discord QSL
 
-Site de la communauté Discord QSL : accueil immersif, lore en manga, et annuaire des membres (onglet Steam, un sous-onglet par jeu avec les liens et codes amis).
-Le design vient du projet Figma Make « Site web pour Discord K2 ».
+[![CI](https://github.com/Dylan-Groux/K2-COMMUNAUTAIRE/actions/workflows/ci.yml/badge.svg)](https://github.com/Dylan-Groux/K2-COMMUNAUTAIRE/actions/workflows/ci.yml)
+**En production → [qslbis.fr](https://qslbis.fr)** · utilisé chaque semaine par les membres du serveur
+
+<!-- TODO : ajouter ici un GIF de l'accueil 3D (docs/demo.gif) -->
+
+Accueil 3D piloté par le scroll, lore en manga, annuaire des membres par jeu, jeux joués en ce moment.
+Le site affiche aussi les données publiées par le bot Discord Professeur QSL (temps de jeu, activité, récap hebdo des sorties).
+
+## Ce que ce projet montre
+
+- **Monorepo TypeScript** (npm workspaces) : front et API séparés, types partagés dans `@k2/shared`
+- **API Express en couches** : repository (SQL) → service (métier) → routes (HTTP), injection des dépendances via `createApp`
+- **Tests** : intégration supertest sur base SQLite en mémoire, tests front avec routeur et fetch mockés
+- **CI/CD** : typecheck + tests + build à chaque push, déploiement en mode pull sur o2switch (branche `deploy` + cron), annulation des runs concurrents pour qu'un ancien build n'écrase pas le nouveau
+- **Perf front** : pages du manga rendues depuis le PDF au fil du scroll (pdf.js), scène Three.js avec fallback sans données
+
+```
+SQLite ◀──lit── API Express (lecture seule) ──▶ Front React/Vite
+Bot Discord ──publie── widget.json / stats.json ──▶ (header, jeu du moment)
+```
+
+---
 
 ## Démarrage
 
